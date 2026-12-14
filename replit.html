@@ -90,7 +90,7 @@
 </main>
 <script>
 // Public registration endpoint (no credentials).
-window.RAQEEM_CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbwZFxJhaDcBET3CBH1vol-JK-R-Xd9rrCPsCXs2k3T5XF583w8Yu-GcOfxMwBDumuFK/exec' };
+window.RAQEEM_CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbxXfqEDFZ0KhPNs-a_2empNkssA1SKEO933_XU1qh9OLcquMFisAzjy7d2wzRz4JSOy/exec' };
 
 'use strict';
 const $ = id => document.getElementById(id);
@@ -135,26 +135,54 @@ function checkSaved(url,requestId,probe=false) {
   return new Promise(resolve=>{
     const cb='rqAck_'+crypto.randomUUID().replace(/-/g,'');
     const script=document.createElement('script');
-    const u=new URL(url); u.searchParams.set('callback',cb); u.searchParams.set('requestId',requestId);
+    const u=new URL(url); u.searchParams.set('callback',cb); u.searchParams.set('requestId',requestId); u.searchParams.set('_',Date.now().toString());
     let done=false;
-    const finish=ok=>{if(done)return;done=true;clearTimeout(timer);script.remove();delete window[cb];resolve(ok);};
-    const timer=setTimeout(()=>finish(false),6500);
-    window[cb]=result=>finish(result?.emailVersion===3 && (probe || result.success===true));
-    script.onerror=()=>finish(false);script.src=u.href;document.head.append(script);
+    const finish=result=>{if(done)return;done=true;clearTimeout(timer);script.remove();delete window[cb];resolve(result);};
+    const timer=setTimeout(()=>finish(null),20000);
+    window[cb]=result=>finish(result);
+    script.onerror=()=>finish(null);script.src=u.href;document.head.append(script);
   });
+}
+async function probeService(url,requestId){
+  // Use a read-only GET and JSONP in parallel; a CORS failure is not a service failure.
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),20000);
+  let latest=null;
+  const viaFetch=(async()=>{
+    try{
+      const u=new URL(url);u.searchParams.set('_',Date.now().toString());
+      const response=await fetch(u,{credentials:'omit',redirect:'follow',signal:controller.signal,cache:'no-store'});
+      if(!response.ok)return null;
+      return await response.json();
+    }catch(e){return null;}
+  })();
+  const viaScript=checkSaved(url,requestId,true);
+  try{
+    return await new Promise(resolve=>{
+      let count=0,done=false;
+      function accept(result){
+        if(done)return;
+        if(result?.emailVersion===3){done=true;resolve('ready');return;}
+        if(result && Number.isInteger(result.emailVersion))latest=result.emailVersion;
+        if(++count===2){done=true;resolve(latest!==null?'outdated':'service-unavailable');}
+      }
+      viaFetch.then(accept,()=>accept(null));viaScript.then(accept,()=>accept(null));
+    });
+  }finally{clearTimeout(timer);controller.abort();}
 }
 async function saveToSheet(url,payload){
   if(url.protocol!=='https:' || url.hostname!=='script.google.com' || !url.pathname.endsWith('/exec')) throw new Error('Invalid Apps Script deployment');
   const requestId=requestIdFor(payload);
-  if(!await checkSaved(url,requestId,true)) return 'service-unavailable';
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+  const readiness=await probeService(url,requestId);
+  if(readiness!=='ready')return readiness;
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),40000);
   try {
     const response=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...payload,requestId}),signal:controller.signal,credentials:'omit',redirect:'follow'});
     const result=await response.json();
     if(response.ok&&result.emailVersion===3&&result.success===true)return 'saved';
     if(response.ok&&result.duplicate===true)return 'duplicate';
   } catch(err) {} finally {clearTimeout(timer);}
-  for(let i=0;i<2;i++) {if(i)await new Promise(r=>setTimeout(r,1200));if(await checkSaved(url,requestId))return 'saved';}
+  for(let i=0;i<2;i++) {if(i)await new Promise(r=>setTimeout(r,1200));const ack=await checkSaved(url,requestId);if(ack?.emailVersion===3&&ack.success===true)return 'saved';}
   return 'unconfirmed';
 }
 $('registration').addEventListener('submit',async e=>{
@@ -171,7 +199,8 @@ $('registration').addEventListener('submit',async e=>{
       const url=new URL(endpoint);
       const result=await saveToSheet(url,{name,major,phone:'+962'+phone,email,consent:true});
       if(result==='duplicate'){ $('form-error').textContent='هذا الرقم مسجل مسبقًا. لا حاجة لإرسال طلب آخر.'; return; }
-      if(result==='service-unavailable'){ $('form-error').textContent='خدمة التسجيل غير متاحة حاليًا. يرجى المحاولة لاحقًا.'; return; }
+      if(result==='outdated'){ $('form-error').textContent='خدمة التسجيل بحاجة إلى تحديث. يرجى التواصل مع مبادرة رقيم.'; return; }
+      if(result==='service-unavailable'){ $('form-error').textContent='تعذّر الاتصال بخدمة التسجيل. تحقق من اتصال الإنترنت وحاول مرة أخرى، أو تواصل مع مبادرة رقيم.'; return; }
       if(result!=='saved')throw new Error('Not confirmed');
     }catch(err){ $('form-error').textContent='تعذر تأكيد حفظ الطلب. تحقق من اتصالك وحاول مرة أخرى بنفس البيانات.'; return; }
     finally{pending=false; $('registration').removeAttribute('aria-busy'); $('submit').disabled=false; $('submit-label').textContent='إرسال طلب حجز المقعد';}
