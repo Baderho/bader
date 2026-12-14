@@ -22,6 +22,17 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tick{stroke-dashoffset:0}.confetti{display:none}.hero h1 .title-first,.hero h1 .title-impact{clip-path:none}.submit:disabled .submit-spinner{border-color:white}}
 
 .field.email-field{animation-delay:.78s}#email{direction:ltr;text-align:left;padding-left:13px;padding-right:39px;letter-spacing:0}#email::placeholder{text-align:left}
+
+/* Participant benefits */
+.workshop-benefit{display:flex;align-items:flex-start;gap:12px;position:relative;isolation:isolate;overflow:hidden;direction:rtl;text-align:right;margin:0 0 20px;padding:15px 14px;border:1px solid #ffd9c9;border-radius:14px;background:linear-gradient(135deg,#fff8f4,#fff 65%,#effbfc);color:#071d3d;animation:rqfBenefitEnter .65s .35s both}
+.workshop-benefit::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 -70px;width:46px;background:linear-gradient(90deg,transparent,#ff4b0010,transparent);transform:skewX(-20deg);animation:rqfBenefitSweep 6s 2s infinite}
+.benefit-icon{flex:0 0 39px;width:39px;height:39px;display:grid;place-items:center;background:#fff0e8;border:1px solid #ffdbc9;border-radius:10px;color:#ff4b00}
+.benefit-copy{min-width:0;flex:1}.benefit-title{display:block;font-size:14px;line-height:1.45;font-weight:700;margin:0 0 5px}.benefit-copy p{font-size:12px;line-height:1.65;color:#53647c;margin:0;overflow-wrap:anywhere}.benefit-copy strong{color:#071d3d;font-weight:700}
+@keyframes rqfBenefitEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rqfBenefitSweep{0%,65%{left:-70px}90%,100%{left:110%}}
+@media(max-width:360px){.workshop-benefit{padding:12px 10px;gap:9px}.benefit-icon{width:33px;height:33px;flex-basis:33px}.benefit-title{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.workshop-benefit,.workshop-benefit::after{animation:none!important}}
+.success .notice{text-align:right;margin:18px 0 16px;animation:enter .6s .15s both;align-items:flex-start}.success .notice .icon{flex-shrink:0}.success .notice strong{margin-bottom:4px}
 </style>
 
 </head>
@@ -52,10 +63,14 @@
 <section class="card" id="registration-card" aria-labelledby="form-title">
 <div id="form-view">
 <div class="heading"><div><h2 id="form-title">احجز مقعدك</h2><p class="sub">سجّل للمشاركة في الورشة التقنية</p></div><span class="limited"><i aria-hidden="true"></i>المقاعد محدودة</span></div>
+<aside class="workshop-benefit" lang="ar" dir="rtl" aria-label="مزايا المشاركة في الورشة">
+<div class="benefit-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8H7.5A2.5 2.5 0 1 1 10 5.5L12 8Zm0 0h4.5A2.5 2.5 0 1 0 14 5.5L12 8Z"/></svg></div>
+<div class="benefit-copy"><strong class="benefit-title">اشتراك <bdi>Replit Core</bdi> ورصيد إضافي</strong><p>سيحصل المشاركون على اشتراك <strong><bdi>Replit Core</bdi></strong>، بالإضافة إلى رصيد في حساباتهم على منصة Replit لدعم بناء مشاريعهم وتطويرها.</p></div>
+</aside>
 <form id="registration" novalidate>
 <div class="field"><label for="name">الاسم الثلاثي <span class="star">*</span></label><div class="inputbox"><svg class="icon" aria-hidden="true"><use href="#user"/></svg><input type="text" id="name" name="name" placeholder="أدخل اسمك الثلاثي" autocomplete="name" maxlength="100" required aria-describedby="name-error"></div><p class="error" id="name-error" aria-live="polite"></p></div>
-<div class="field"><label for="major">التخصص <span class="star">*</span></label><div class="inputbox"><svg class="icon" aria-hidden="true"><use href="#grad"/></svg><select id="major" name="major" required aria-describedby="major-error"><option value="" disabled selected>اختر تخصصك</option><option value="eng">الهندسة | Engineering</option><option value="it">تكنولوجيا المعلومات | IT</option></select><svg class="icon chevron" aria-hidden="true"><use href="#chevron"/></svg></div><p class="error" id="major-error" aria-live="polite"></p></div>
-<div class="schedule-wrap" id="schedule" aria-live="polite" aria-hidden="true"><div class="schedule-inner"><div class="schedule"><div class="schedule-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg></div><div><strong id="date"></strong><small>9:00 صباحًا – 12:00 ظهرًا</small><small>3 ساعات تدريبية</small></div></div></div></div>
+<div class="field"><label for="major">التخصص <span class="star">*</span></label><div class="inputbox"><svg class="icon" aria-hidden="true"><use href="#grad"/></svg><input type="text" id="major" name="major" placeholder="أدخل تخصصك الجامعي" maxlength="120" required aria-describedby="major-error"></div><p class="error" id="major-error" aria-live="polite"></p></div>
+<div class="schedule-wrap active" id="schedule" aria-live="polite" aria-hidden="false"><div class="schedule-inner"><div class="schedule"><div class="schedule-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg></div><div><strong id="date">الأربعاء، 23 ديسمبر 2026</strong><small>12:00 ظهرًا – 3:00 عصرًا</small><small>3 ساعات تدريبية</small></div></div></div></div>
 <div class="field"><label for="phone">رقم الهاتف على واتساب <span class="star">*</span></label><div class="phone"><span class="prefix"><svg width="21" height="12" viewBox="0 0 60 30" aria-hidden="true"><path fill="#000" d="M0 0h60v10H0z"/><path fill="#fff" d="M0 10h60v10H0z"/><path fill="#007a3d" d="M0 20h60v10H0z"/><path fill="#ce1126" d="m0 0 30 15L0 30z"/><path fill="#fff" d="m10 10 1.1 3.1 3.3-1-2 2.7 2.5 2.2-3.4-.3-.5 3.3-1.3-3.1-3.2 1.3 1.7-2.9-2.8-1.8 3.4-.1z"/></svg>+962</span><input type="tel" id="phone" name="phone" placeholder="7X XXX XXXX" autocomplete="tel-national" inputmode="tel" maxlength="20" required aria-describedby="phone-error"></div><p class="error" id="phone-error" aria-live="polite"></p></div>
 <div class="field email-field"><label for="email">البريد الإلكتروني <span class="star">*</span></label><div class="inputbox"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="email-error"></div><p class="error" id="email-error" aria-live="polite"></p></div>
 <label class="consent"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error"><span>أوافق على استخدام بياناتي لأغراض التسجيل والتواصل بشأن الورشة فقط.</span></label><p class="error" id="consent-error" aria-live="polite"></p>
@@ -65,12 +80,12 @@
 </div>
 <div id="success" class="success" hidden aria-labelledby="success-title">
 <div id="confetti" aria-hidden="true"></div><div class="success-icon" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="tick" d="m5 12 5 5L20 7"/></svg></div>
-<h2 id="success-title" tabindex="-1">تمت تجربة التسجيل بنجاح!</h2><p>شكرًا لاهتمامك بالمشاركة في ورشة<br>«من الفكرة إلى الأثر».</p><p id="success-message">سيتم التواصل مع المشاركين المقبولين عبر واتساب عند التسجيل الفعلي.</p><p class="closing">نلتقي لنحوّل الأفكار إلى أثر.</p>
+<h2 id="success-title" tabindex="-1">تمت تجربة التسجيل بنجاح!</h2><p>شكرًا لاهتمامك بالمشاركة في ورشة<br>«من الفكرة إلى الأثر».</p><aside class="notice" id="notice"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><div><strong>تنويه مهم</strong>تقديم طلب التسجيل لا يعني القبول النهائي في الورشة. سيتم التواصل مع المشاركين المقبولين لتأكيد قبولهم وتزويدهم ببطاقة حضور خاصة، يتعين إبرازها عند حضور الورشة.</div></aside><p class="closing">نلتقي لنحوّل الأفكار إلى أثر.</p>
 <div class="social"><div class="social-glow" aria-hidden="true"></div><div class="insta-icon"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg></div><h3>تابعونا على حساب رقيم على الإنستغرام</h3><p>لتبقوا على اطلاع بآخر أخبارنا وفعالياتنا وفرصنا التدريبية القادمة.</p><a class="instagram" href="https://www.instagram.com/raqeem_jo/?hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>تابع رقيم على Instagram <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a><div class="handle" dir="ltr">@raqeem_jo</div></div>
 <p class="preview-note" id="preview-note">هذه تجربة للواجهة فقط، لم تُحفظ بياناتك أو يُرسل طلب حجز حقيقي.</p><button type="button" class="again" id="reset">العودة إلى صفحة التسجيل</button>
 </div>
 </section>
-<aside class="notice" id="notice"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><div><strong>تنويه مهم</strong>التسجيل لا يعني القبول النهائي. سيتم التواصل مع المقبولين عبر واتساب لتأكيد المشاركة. نعتذر مسبقًا في حال عدم قبول طلبكم، ونتطلع إلى لقائكم في فعالياتنا القادمة.</div></aside>
+
 <footer>تنظيم: مبادرة رقيم &nbsp; | &nbsp; برعاية: Replit<br>جميع الحقوق محفوظة © مبادرة رقيم 2026</footer>
 </main>
 <script>
@@ -79,23 +94,22 @@ window.RAQEEM_CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbwZF
 
 'use strict';
 const $ = id => document.getElementById(id);
-const dates = { eng: 'الثلاثاء، 22 ديسمبر 2026', it: 'الاثنين، 21 ديسمبر 2026' };
+const workshopDate = 'الأربعاء، 23 ديسمبر 2026';
 const endpoint = String(window.RAQEEM_CONFIG?.endpoint || '').trim();
 const live = Boolean(endpoint);
 $('demo-note').hidden = live;
 function schedule() {
-  const date = dates[$('major').value];
-  $('date').textContent = date || '';
-  $('schedule').classList.toggle('active', Boolean(date));
-  $('schedule').setAttribute('aria-hidden', String(!date));
+  $('date').textContent = workshopDate;
+  $('schedule').classList.add('active');
+  $('schedule').setAttribute('aria-hidden', 'false');
 }
-$('major').addEventListener('change', schedule);
+
 function normalize(v) {
   return v.replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[\s()-]/g,'').replace(/^(?:\+962|00962|962)/,'').replace(/^0/,'');
 }
 const keys = ['name','major','phone','email','consent'];
 function clearError(k) { $(k+'-error').textContent=''; $(k).removeAttribute('aria-invalid'); $('form-error').textContent=''; }
-keys.forEach(k => $(k).addEventListener(['name','phone','email'].includes(k)?'input':'change',()=>clearError(k)));
+keys.forEach(k => $(k).addEventListener(['name','major','phone','email'].includes(k)?'input':'change',()=>clearError(k)));
 function celebrate() {
   const box=$('confetti'); box.replaceChildren();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -125,19 +139,19 @@ function checkSaved(url,requestId,probe=false) {
     let done=false;
     const finish=ok=>{if(done)return;done=true;clearTimeout(timer);script.remove();delete window[cb];resolve(ok);};
     const timer=setTimeout(()=>finish(false),6500);
-    window[cb]=result=>finish(result?.emailVersion===2 && (probe || result.success===true));
+    window[cb]=result=>finish(result?.emailVersion===3 && (probe || result.success===true));
     script.onerror=()=>finish(false);script.src=u.href;document.head.append(script);
   });
 }
 async function saveToSheet(url,payload){
   if(url.protocol!=='https:' || url.hostname!=='script.google.com' || !url.pathname.endsWith('/exec')) throw new Error('Invalid Apps Script deployment');
   const requestId=requestIdFor(payload);
-  if(!await checkSaved(url,requestId,true)) return 'unconfirmed';
+  if(!await checkSaved(url,requestId,true)) return 'service-unavailable';
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
   try {
     const response=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...payload,requestId}),signal:controller.signal,credentials:'omit',redirect:'follow'});
     const result=await response.json();
-    if(response.ok&&result.emailVersion===2&&result.success===true)return 'saved';
+    if(response.ok&&result.emailVersion===3&&result.success===true)return 'saved';
     if(response.ok&&result.duplicate===true)return 'duplicate';
   } catch(err) {} finally {clearTimeout(timer);}
   for(let i=0;i<2;i++) {if(i)await new Promise(r=>setTimeout(r,1200));if(await checkSaved(url,requestId))return 'saved';}
@@ -146,8 +160,8 @@ async function saveToSheet(url,payload){
 $('registration').addEventListener('submit',async e=>{
   e.preventDefault(); if(pending)return;
   $('form-error').textContent='';
-  const name=$('name').value.trim().replace(/\s+/g,' '),major=$('major').value,phone=normalize($('phone').value),email=$('email').value.trim(),consent=$('consent').checked;
-  const checks=[['name',name.split(' ').length>=3 && name.length<=100 && name.split(' ').every(v=>/^[\p{L}\p{M}’'\-]+$/u.test(v) && /\p{L}/u.test(v)),'يرجى إدخال الاسم الثلاثي.'],['major',Object.hasOwn(dates,major),'يرجى اختيار التخصص.'],['phone',/^7\d{8}$/.test(phone),'يرجى إدخال رقم هاتف أردني صحيح.'],['email',email.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && $('email').validity.valid,'يرجى إدخال بريد إلكتروني صحيح.'],['consent',consent,'يرجى الموافقة على استخدام البيانات.']];
+  const name=$('name').value.trim().replace(/\s+/g,' '),major=$('major').value.trim().replace(/\s+/g,' '),phone=normalize($('phone').value),email=$('email').value.trim(),consent=$('consent').checked;
+  const checks=[['name',name.split(' ').length>=3 && name.length<=100 && name.split(' ').every(v=>/^[\p{L}\p{M}’'\-]+$/u.test(v) && /\p{L}/u.test(v)),'يرجى إدخال الاسم الثلاثي.'],['major',major.length>=2 && major.length<=120 && /\p{L}/u.test(major) && !/[\x00-\x1F\x7F]/.test(major),'يرجى إدخال تخصصك الجامعي.'],['phone',/^7\d{8}$/.test(phone),'يرجى إدخال رقم هاتف أردني صحيح.'],['email',email.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && $('email').validity.valid,'يرجى إدخال بريد إلكتروني صحيح.'],['consent',consent,'يرجى الموافقة على استخدام البيانات.']];
   let first=null;
   checks.forEach(([k,ok,msg])=>{ $(k+'-error').textContent=ok?'':msg; $(k).setAttribute('aria-invalid',String(!ok)); if(!ok&&!first)first=$(k); });
   if(first){first.focus();return;}
@@ -157,17 +171,17 @@ $('registration').addEventListener('submit',async e=>{
       const url=new URL(endpoint);
       const result=await saveToSheet(url,{name,major,phone:'+962'+phone,email,consent:true});
       if(result==='duplicate'){ $('form-error').textContent='هذا الرقم مسجل مسبقًا. لا حاجة لإرسال طلب آخر.'; return; }
+      if(result==='service-unavailable'){ $('form-error').textContent='خدمة التسجيل غير متاحة حاليًا. يرجى المحاولة لاحقًا.'; return; }
       if(result!=='saved')throw new Error('Not confirmed');
     }catch(err){ $('form-error').textContent='تعذر تأكيد حفظ الطلب. تحقق من اتصالك وحاول مرة أخرى بنفس البيانات.'; return; }
     finally{pending=false; $('registration').removeAttribute('aria-busy'); $('submit').disabled=false; $('submit-label').textContent='إرسال طلب حجز المقعد';}
   }
   $('success-title').textContent=live?'تم استلام طلبك بنجاح!':'تمت تجربة التسجيل بنجاح!';
-  $('success-message').textContent=live?'سيتم التواصل معك عبر واتساب في حال قبول طلبك.':'سيتم التواصل مع المشاركين المقبولين عبر واتساب عند التسجيل الفعلي.';
   $('preview-note').hidden=live;
-  lastRequest=null; $('registration').reset(); keys.forEach(clearError); schedule(); $('form-view').hidden=true; $('notice').hidden=true; $('success').hidden=false; document.body.classList.add('success-mode'); $('registration-card').setAttribute('aria-labelledby','success-title'); celebrate();
+  lastRequest=null; $('registration').reset(); keys.forEach(clearError); schedule(); $('form-view').hidden=true; $('success').hidden=false; document.body.classList.add('success-mode'); $('registration-card').setAttribute('aria-labelledby','success-title'); celebrate();
   $('success-title').focus({preventScroll:true}); $('success').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
 });
-$('reset').addEventListener('click',()=>{ $('success').hidden=true; document.body.classList.remove('success-mode'); $('registration-card').setAttribute('aria-labelledby','form-title'); $('form-view').hidden=false; $('notice').hidden=false; $('confetti').replaceChildren(); $('name').focus(); });
+$('reset').addEventListener('click',()=>{ $('success').hidden=true; document.body.classList.remove('success-mode'); $('registration-card').setAttribute('aria-labelledby','form-title'); $('form-view').hidden=false; $('confetti').replaceChildren(); $('name').focus(); });
 schedule();
 
 </script>
