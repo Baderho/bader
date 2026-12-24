@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092743">
+<meta name="referrer" content="no-referrer">
+<title>تسجيل الحضور | سنة جديدة أم عقلية جديدة؟ — رقيم</title>
+<link href="sec_1_style.css" rel="stylesheet">
+<script src="sec_1_config.js" defer></script>
+<script src="sec_1_app.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo"><img src="sec_1_logo.webp" alt="رقيم | RAQEEM" width="88" height="88"><div><strong>رقيم للتمكين التقني</strong><span>نُعلّم، نُمكّن، نُلهم</span></div></div>
+ <p class="meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2M7 3v5M17 3v5M3 11h18"/></svg>٢٤ كانون الأول ٢٠٢٦ <i></i> عن بُعد</p>
+ <h1>سنة جديدة أم <em>عقلية جديدة؟</em></h1>
+ <p class="intro">تسجيل الحضور وتقييم الورشة</p>
+</header>
+<form id="attendance" method="post" action="#" autocomplete="on">
+ <div class="heading"><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM7 9h10M7 13h5M14 17v5l3-2 3 2v-5"/></svg></span>
+ <div><h2>بيانات الشهادة</h2><p>سنرسل شهادة PDF إلى بريدك فور تسجيل حضورك.</p></div></div>
+ <label for="name">الاسم الثلاثي <b>*</b></label>
+ <input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="اسمك كما تحب أن يظهر على الشهادة">
+ <label for="email">البريد الإلكتروني <b>*</b></label>
+ <input id="email" name="email" type="email" inputmode="email" dir="ltr" autocapitalize="none" spellcheck="false" autocomplete="email" required placeholder="name@example.com" maxlength="200" aria-describedby="hint">
+ <small id="hint">تأكّد من كتابة البريد الصحيح لاستقبال شهادة المشاركة.</small>
+ <label for="phone">رقم الهاتف <b>*</b></label>
+ <input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" required placeholder="+962 7X XXX XXXX" maxlength="25">
+ <label for="code">رمز الحضور <b>*</b></label>
+ <input name="code" id="code" type="password" dir="rtl" inputmode="numeric" autocomplete="off" maxlength="12" required placeholder="أدخل الرمز المعلن في الورشة">
+ <hr>
+ <div class="heading"><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 9h8M8 13h5"/></svg></span>
+ <div><h2>كيف كانت تجربتك؟</h2><p>رأيك يساعدنا في تحسين ورشات رقيم القادمة.</p></div></div>
+ <fieldset><legend>تقييم الورشة <b>*</b></legend>
+ <div class="stars">
+ <label><input type="radio" name="rating" value="1" aria-label="نجمة واحدة" required>★</label>
+ <label><input type="radio" name="rating" value="2" aria-label="نجمتان">★</label>
+ <label><input type="radio" name="rating" value="3" aria-label="ثلاث نجوم">★</label>
+ <label><input type="radio" name="rating" value="4" aria-label="أربع نجوم">★</label>
+ <label><input type="radio" name="rating" value="5" aria-label="خمس نجوم">★</label>
+ </div><output id="score" aria-live="polite">اختر من نجمة إلى خمس نجوم</output></fieldset>
+ <label for="feedback">شاركنا رأيك بالورشة <span>اختياري</span></label>
+ <textarea id="feedback" name="feedback" maxlength="2000" placeholder="شو أكثر إشي عجبك؟ وشو ممكن نحسّن؟"></textarea>
+ <label for="learned">ماذا تعلّمت من الورشة؟ <span>اختياري</span></label>
+ <textarea id="learned" name="learned" maxlength="2000" placeholder="شاركنا فكرة أو خطوة حابّ تجرّبها..."></textarea>
+ <small>تستخدم رقيم بياناتك لتوثيق الحضور وإرسال شهادتك وتطوير الورشات. الحقول المعلّمة بنجمة إلزامية.</small>
+ <button id="send" type="submit" disabled>تأكيد الحضور وإرسال الشهادة</button>
+ <noscript>فعّل JavaScript لتسجيل الحضور.</noscript>
+ <p id="status" role="status" aria-live="polite"></p>
+</form>
+<section id="success" hidden tabindex="-1">
+ <div class="tick">✓</div><h2>تم تسجيل حضورك بنجاح</h2>
+ <p id="info"></p><strong dir="ltr" id="recipient"></strong>
+ <div class="serial">رقم شهادتك <b dir="ltr" id="serial"></b></div>
+ <p id="help"></p>
+ <a href="https://www.instagram.com/raqeem_jo/" target="_blank" rel="noopener noreferrer">تابع رقيم على إنستغرام</a>
+</section>
+<footer>رقيم للتمكين التقني © ٢٠٢٦ <span>نُعلّم، نُمكّن، نُلهم</span></footer>
+</main>
+</body></html>
